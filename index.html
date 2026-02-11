@@ -54,8 +54,9 @@ button{
   cursor:pointer;
 }
 
-.error{color:red;display:none; margin-top: 10px;}
+.error{color:red;display:none}
 
+/* الأقسام */
 section:not(.counter-section){
   max-width:800px;
   width:90%;
@@ -101,13 +102,12 @@ footer{text-align:center;padding:20px;color:#555}
   overflow: hidden;
   box-shadow: 0 10px 30px rgba(0,0,0,0.3);
   margin: 15px 0;
-  position: relative;
 }
 
-.video-container video {
+.video-container iframe {
   width: 100%;
   height: 100%;
-  border-radius: 15px;
+  border: none;
 }
 
 .heart{
@@ -169,65 +169,101 @@ footer{text-align:center;padding:20px;color:#555}
   color: #ffdada;
 }
 
+.video-buttons{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.video-buttons button{
+  flex: 1 1 150px;
+  max-width:200px;
+  background: linear-gradient(135deg,#ff6a95,#d6336c);
+  color: #fff;
+  border-radius: 15px;
+  padding: 12px 20px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.video-buttons button::after{
+  content:"❤️";
+  position: absolute;
+  top:50%; left:50%;
+  transform: translate(-50%, -50%) scale(0);
+  font-size:30px;
+  opacity: 0;
+  color:#ff69b4;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.video-buttons button.effect::after{
+  transform: translate(-50%, -50%) scale(1.5);
+  opacity: 1;
+}
+
+/* تصميم مشغل الأغنية داخل الدخول */
 .player-wrapper {
   background: rgba(255, 255, 255, 0.95);
-  padding: 10px 15px;
-  border-radius: 50px;
+  padding: 12px 15px;
+  border-radius: 60px;
   display: flex;
   align-items: center;
-  gap: 12px;
-  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
-  margin-top: 20px;
-  direction: ltr;
+  gap: 15px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  margin-top: 15px;
 }
 
 #play-pause-btn {
   background: none;
   border: none;
-  font-size: 20px;
+  font-size: 24px;
   cursor: pointer;
   color: #000;
-  padding: 0;
-  width: 30px;
-  display: flex;
-  justify-content: center;
 }
+
+#play-pause-btn:hover { transform: scale(1.1); }
 
 .time-info {
   font-weight: bold;
-  font-size: 13px;
+  font-size: 14px;
   color: #000;
   white-space: nowrap;
-  min-width: 75px;
 }
 
 input[type="range"] {
   flex-grow: 1;
   cursor: pointer;
   accent-color: #000;
-  height: 4px;
+  height: 5px;
 }
 
 .controls-right {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 16px;
-  color: #333;
+  gap: 10px;
+  font-size: 18px;
 }
 
 .song-details {
   color: #333;
-  font-size: 12px;
+  font-size: 14px;
   display: flex;
   align-items: center;
-  gap: 4px;
-  white-space: nowrap;
+  gap: 5px;
 }
 </style>
 </head>
 <body>
 
+<!-- شاشة الدخول -->
 <div id="login">
   <div class="box">
     <h2>Mai🔐❤️Mostafa</h2>
@@ -236,6 +272,7 @@ input[type="range"] {
     <button onclick="enter()">دخول</button>
     <div class="error" id="err">غلط 😅</div>
 
+    <!-- مشغل الأغنية -->
     <div class="player-wrapper">
         <button id="play-pause-btn">▶</button>
         <div class="time-info">
@@ -247,13 +284,15 @@ input[type="range"] {
             <span>⋮</span>
         </div>
         <div class="song-details">
-            <span>Love Story</span> ❤️
+            <span>من أول يوم</span> ❤️ ✨
         </div>
     </div>
-    <audio id="main-audio" src="من اول يوم فى لقانا.mp3" preload="metadata"></audio>
+
+    <audio id="main-audio" src="من اول يوم فى لقانا .mp3"></audio>
   </div>
 </div>
 
+<!-- باقي الأقسام -->
 <section class="sec">
   <h1>كل سنة وانتي طيبة يا ميوشة ❤️</h1>
   <p>المكان ده معمول مخصوص ليكي</p>
@@ -265,63 +304,86 @@ input[type="range"] {
 </section>
 
 <section class="sec">
-  <h2>✨  أول خروجة مع بعض</h2>
+  <h2>✨ أول خروجة مع بعض</h2>
   <p><strong>23 / 1 / 2026</strong></p>
 </section>
 
 <section class="sec">
-    <h2>📸 ذكرى لينا مع بعض</h2>
-    <img src="https://i.postimg.cc/h4kW9LL8/us.jpg" alt="ذكرى لينا">
-    <img src="https://i.postimg.cc/rpxtwCNz/IMG-20260123-WA0028.jpg" alt="ذكرى لينا" style="margin-top:15px;">
+  <h2>📸 ذكرى لينا مع بعض</h2>
+  <img src="https://i.postimg.cc/h4kW9LL8/us.jpg" alt="ذكرى لينا">
+  <img src="https://i.postimg.cc/rpxtwCNz/IMG-20260123-WA0028.jpg" alt="ذكرى لينا" style="margin-top:15px;">
 </section>
 
 <section class="sec">
-    <h2>🎁 أحلى هدية بحبها منك</h2>
-    <img src="https://i.postimg.cc/rsm1sRpv/20260128-013100.jpg" alt="أحلى هدية">
+  <h2>🎁 أحلى هدية بحبها منك</h2>
+  <img src="https://i.postimg.cc/rsm1sRpv/20260128-013100.jpg" alt="أحلى هدية">
 </section>
 
 <section class="sec">
   <h2>💌 رسالة</h2>
-  <p>كل سنه وانتى فى قلبي كل سنه وانا بحبك كل سنه وانتى فى حياتى كل سنه وانتى طيبه ياحبيبتى كل سنه وانتى معايا ومع بعض كل سنه وانتى حبيبه قلبى كل سنه وانتى دنيتى كلها كل سنه وانتى مطلعه عنيا ومنكده عليا كل سنه وانتى بتحبينى وانا بحبك كل سنه وانتى حبيبتى وصحبتى وبنتى❤️ وعقبال سنين جايه كتير واحنا مع بعض وربنا مايحرمنى من وجودك جمبى ونفضل مع بعض لآخر العمر ❤️
+  <p>
+  كل سنه وانتى فى قلبي كل سنه وانا بحبك كل سنه وانتى فى حياتى كل سنه وانتى طيبه ياحبيبتى كل سنه وانتى معايا ومع بعض كل سنه وانتى حبيبه قلبى كل سنه وانتى دنيتى كلها كل سنه وانتى مطلعه عنيا ومنكده عليا كل سنه وانتى بتحبينى وانا بحبك كل سنه وانتى حبيبتى وصحبتى وبنتى❤️ وعقبال سنين جايه كتير واحنا مع بعض وربنا مايحرمنى من وجودك جمبى ونفضل مع بعض لآخر العمر ❤️
 
 كل سنه وانتى طيبه يا ميوشه 💋❤️
-بحبك ❤️💍</p>
-</section>
-
-<!-- الفيديوهات محليًا -->
-<section class="sec">
-    <h2></h2>
-    <div class="video-container">
-        <video controls>
-            <source src="videos/video1.mp4" type="video/mp4">
-        </video>
-    </div>
+بحبك ❤️💍
+  </p>
 </section>
 
 <section class="sec">
-    <h2></h2>
-    <div class="video-container">
-        <video controls>
-            <source src="videos/video2.mp4" type="video/mp4">
-        </video>
-    </div>
+  <h2>🎥 فيديو يوتيوب</h2>
+  <div class="video-container">
+    <iframe 
+      src="https://www.youtube.com/embed/1UYuD_UUoFY" 
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+      allowfullscreen>
+    </iframe>
+  </div>
 </section>
 
-<!-- عداد "بقالنا قد ايه مع بعض" قبل الحاجة الأخيرة -->
+<section class="sec">
+  <h2>فيديوهات تيك توك💕</h2>
+  <div class="video-buttons">
+    <button onclick="playEffect(this, 'https://vt.tiktok.com/ZSmJwsDPQ/')">فيديو 1</button>
+    <button onclick="playEffect(this, 'https://vt.tiktok.com/ZSm8ykQYv/')">فيديو 2</button>
+    <button onclick="playEffect(this, 'https://vt.tiktok.com/ZSmJwXeJF/')">فيديو 3</button>
+  </div>
+</section>
+
 <section class="sec counter-section">
-    <h1>بقالنا قد ايه مع بعض 💖</h1>
-    <div class="counter">
-      <div class="circle"><div class="number" id="years">1</div><div class="label">سنين</div></div>
-      <div class="circle"><div class="number" id="months">9</div><div class="label">شهور</div></div>
-      <div class="circle"><div class="number" id="days">10</div><div class="label">أيام</div></div>
-    </div>
+  <h1>بقالنا قد ايه مع بعض 💖</h1>
+  <div class="counter">
+    <div class="circle"><div class="number" id="years">0</div><div class="label">سنين</div></div>
+    <div class="circle"><div class="number" id="months">0</div><div class="label">شهور</div></div>
+    <div class="circle"><div class="number" id="days">0</div><div class="label">أيام</div></div>
+  </div>
 </section>
 
-<button id="finalBtn" style="display:none; background: linear-gradient(135deg,#ff6a95,#d6336c); color:#fff; padding:15px 25px; font-size:20px; border:none; border-radius:20px; cursor:pointer; margin:20px auto;">فى حاجه اخيره ليكى 🎁</button>
+<!-- الزر النهائي -->
+<button id="finalBtn" style="
+  display:none;
+  background: linear-gradient(135deg,#ff6a95,#d6336c);
+  color:#fff;
+  padding:15px 25px;
+  font-size:20px;
+  border:none;
+  border-radius:20px;
+  cursor:pointer;
+  margin:20px auto;
+  display:block;
+">فى حاجه اخيره ليكى 🎁</button>
 
+<!-- الصندوق النهائي -->
 <div id="finalSection" style="display:none; text-align:center; margin:30px 0;">
-  <div style="display:inline-block; background:#ffe4e1; color:#d6336c; padding:20px 25px; border-radius:20px; box-shadow:0 5px 15px rgba(0,0,0,0.2); max-width:500px;">
-    <h1 style="font-size:24px; margin-bottom:10px;">💌 </h1>
+  <div style="
+    display:inline-block;
+    background:#ffe4e1;
+    color:#d6336c;
+    padding:20px 25px;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+    max-width:500px;
+  ">
+    <h1 style="font-size:24px; margin-bottom:10px;"></h1>
     <p style="font-size:18px; line-height:1.8;">
       بمناسبه انك زعلانه منى <br>
       عايز اقولك متزعليش منى ياميوشتى ❤️<br>
@@ -335,42 +397,79 @@ input[type="range"] {
 
 <script>
 const PASSWORD="2/5/2024";
+
+function enter(){
+  const p=document.getElementById("pass");
+  const l=document.getElementById("login");
+  const e=document.getElementById("err");
+
+  if(p.value===PASSWORD){
+    l.style.display="none";
+
+    document.querySelectorAll(".sec").forEach((s,i)=>{
+      setTimeout(()=>s.classList.add("show"),i*600);
+    });
+
+    // الزر النهائي
+    setTimeout(()=>{
+      const finalBtn = document.getElementById("finalBtn");
+      finalBtn.style.display = "block";
+      finalBtn.onclick = function(){
+        const finalSection = document.getElementById("finalSection");
+        finalSection.style.display = "block"; 
+        finalSection.scrollIntoView({behavior:"smooth"});
+      };
+    }, 1000);
+
+    // قلوب
+    setInterval(()=>{
+      let h=document.createElement("div");
+      h.className="heart";
+      h.innerHTML="❤️";
+      h.style.left=Math.random()*100+"vw";
+      document.body.appendChild(h);
+      setTimeout(()=>h.remove(),4000);
+    }, 300);
+  } else {
+    e.style.display="block";
+  }
+}
+
+// العداد الزمني
+const startDate = new Date(2024, 4, 2); 
+const endDate = new Date(2026, 1, 12); 
+let tempDate = new Date(startDate);
+let years = endDate.getFullYear() - tempDate.getFullYear();
+tempDate.setFullYear(tempDate.getFullYear() + years);
+let months = endDate.getMonth() - tempDate.getMonth();
+if(months < 0){
+  months += 12;
+  years -=1;
+  tempDate.setFullYear(tempDate.getFullYear()-1);
+}
+tempDate.setMonth(tempDate.getMonth() + months);
+let days = Math.floor((endDate - tempDate)/(1000*60*60*24));
+document.getElementById("years").innerText = years;
+document.getElementById("months").innerText = months;
+document.getElementById("days").innerText = days;
+
+// الفيديوهات
+function playEffect(btn, url){
+  btn.classList.add('effect'); 
+  setTimeout(()=> btn.classList.remove('effect'), 800);
+  setTimeout(()=> window.open(url,'_blank'), 900);
+}
+
+// مشغل الأغنية
 const audio = document.getElementById('main-audio');
 const playBtn = document.getElementById('play-pause-btn');
 const progressBar = document.getElementById('progress-bar');
 const currentTimeEl = document.getElementById('current');
 const durationTimeEl = document.getElementById('total');
 
-function enter(){
-  const p=document.getElementById("pass");
-  if(p.value===PASSWORD){
-    document.getElementById("login").style.display="none";
-    document.querySelectorAll(".sec").forEach((s,i)=>{
-      setTimeout(()=>s.classList.add("show"),i*600);
-    });
-    setTimeout(()=>{ document.getElementById("finalBtn").style.display = "block"; }, 2000);
-
-    setInterval(()=>{
-      let h=document.createElement("div");
-      h.className="heart"; h.innerHTML="❤️";
-      h.style.left=Math.random()*100+"vw";
-      document.body.appendChild(h);
-      setTimeout(()=>h.remove(),4000);
-    }, 300);
-  } else {
-    document.getElementById("err").style.display="block";
-  }
-}
-
-document.getElementById("finalBtn").onclick = function(){
-    const fs = document.getElementById("finalSection");
-    fs.style.display = "block";
-    fs.scrollIntoView({behavior:"smooth"});
-};
-
 playBtn.addEventListener('click', () => {
     if (audio.paused) {
-        audio.play().catch(e => console.log("خطأ في التشغيل"));
+        audio.play();
         playBtn.innerHTML = '⏸';
     } else {
         audio.pause();
@@ -379,11 +478,9 @@ playBtn.addEventListener('click', () => {
 });
 
 audio.addEventListener('timeupdate', () => {
-    if(!isNaN(audio.duration)){
-        const progress = (audio.currentTime / audio.duration) * 100;
-        progressBar.value = progress;
-        currentTimeEl.textContent = formatTime(audio.currentTime);
-    }
+    const progress = (audio.currentTime / audio.duration) * 100;
+    progressBar.value = progress || 0;
+    currentTimeEl.textContent = formatTime(audio.currentTime);
 });
 
 audio.addEventListener('loadedmetadata', () => {
@@ -395,12 +492,11 @@ progressBar.addEventListener('input', () => {
     audio.currentTime = time;
 });
 
-function formatTime(sec){
-  const m=Math.floor(sec/60);
-  const s=Math.floor(sec%60);
-  return m+":"+ (s<10? "0"+s:s);
+function formatTime(secs) {
+    const mins = Math.floor(secs / 60);
+    const s = Math.floor(secs % 60);
+    return `${mins}:${s < 10 ? '0' : ''}${s}`;
 }
 </script>
-
 </body>
 </html>
